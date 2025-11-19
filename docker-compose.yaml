@@ -1,0 +1,12 @@
+services:
+  gateway:
+    build: gateway/
+    ports:
+      - "8080:8080"
+    environment:
+      - JWT_SECRET=123456789abcdef123456789abcdef123
+      - AUTH_SERVICE_URL=http://login-service:8080
+
+  login-service:
+    build: login-service/
+    
